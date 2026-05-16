@@ -15,6 +15,9 @@
     --text:    #e2e8f0;
     --muted:   #94a3b8;
     --accent:  #3b82f6;
+    --danger:  #ef4444;
+    --warn:    #f59e0b;
+    --success: #22c55e;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +32,7 @@
     overflow: hidden;
   }
 
-  /* ── HEADER ── */
+  /* -- HEADER -- */
   header {
     flex-shrink: 0;
     display: flex;
@@ -40,129 +43,89 @@
     border-bottom: 1px solid var(--border);
     gap: 16px;
   }
-  .header-left h1 {
-    font-size: 1.05rem;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-    color: var(--text);
-  }
-  .header-left .subtitle {
-    font-size: 0.7rem;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .header-center {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
+  .header-left h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
+  .header-left .subtitle { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .header-center { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .nav-btn {
-    background: var(--border);
-    border: none;
-    color: var(--text);
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.85rem;
+    background: var(--border); border: none; color: var(--text);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
     transition: background 0.15s;
   }
   .nav-btn:hover { background: #475569; }
-  #date-display {
-    font-size: 0.9rem;
-    font-weight: 700;
-    min-width: 100px;
-    text-align: center;
-    color: var(--text);
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  #date-display { font-size: 0.9rem; font-weight: 700; min-width: 100px; text-align: center; color: var(--text); }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pat-badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12px;
-    white-space: nowrap;
+    font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
+    background: rgba(255,255,255,0.05); border-radius: 12px; white-space: nowrap;
+  }
+  .alert-header-badge {
+    font-size: 0.72rem; font-weight: 800; padding: 4px 12px;
+    border-radius: 12px; white-space: nowrap; cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .alert-header-badge:hover { transform: scale(1.05); }
+  .alert-header-badge.has-alerts {
+    background: rgba(239,68,68,0.15); color: #ef4444;
+    animation: alertPulse 2s ease-in-out infinite;
+  }
+  .alert-header-badge.no-alerts { background: rgba(34,197,94,0.12); color: #22c55e; }
+  @keyframes alertPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    50%     { box-shadow: 0 0 0 6px rgba(239,68,68,0.15); }
   }
 
-  /* ── TAB NAV ── */
+  /* -- TAB NAV -- */
   #tab-nav {
-    flex-shrink: 0;
-    background: var(--sidebar);
-    border-bottom: 1px solid var(--border);
-    padding: 0 24px;
-    display: flex;
-    gap: 4px;
+    flex-shrink: 0; background: var(--sidebar); border-bottom: 1px solid var(--border);
+    padding: 0 24px; display: flex; gap: 4px;
   }
   .tab-btn {
-    padding: 10px 16px;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid transparent;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: color 0.15s, border-color 0.15s;
+    padding: 10px 16px; background: transparent; border: none;
+    border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer;
+    font-size: 0.82rem; font-weight: 600; transition: color 0.15s, border-color 0.15s;
     white-space: nowrap;
   }
   .tab-btn:hover { color: var(--text); }
   .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* ── MAIN ── */
-  main {
-    flex: 1;
-    overflow: hidden;
-    display: flex;
+  .tab-anomaly-indicator {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--danger); margin-left: 5px; vertical-align: middle;
+    animation: alertPulse 2s ease-in-out infinite;
   }
 
-  /* ── PANELS ── */
-  .panel {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px 24px;
-  }
+  /* -- MAIN -- */
+  main { flex: 1; overflow: hidden; display: flex; }
+  .panel { flex: 1; overflow-y: auto; padding: 16px 24px; }
   .panel.hidden { display: none; }
 
-  /* scrollbar */
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
   ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-  /* ── OVERVIEW GRID ── */
-  /* ── OVERVIEW 2-col layout ── */
+  /* -- OVERVIEW GRID -- */
   #panel-overview { display: flex; padding: 0 !important; overflow: hidden; }
   .ov-left  { width: 300px; flex-shrink: 0; overflow-y: auto; padding: 14px; border-right: 1px solid var(--border); }
   .ov-right { flex: 1; overflow-y: auto; padding: 18px 22px; }
   .ov-placeholder { color: var(--muted); text-align: center; padding-top: 60px; font-size: 0.85rem; }
-
-  .overview-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
+  .overview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .overview-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    border-left: 4px solid transparent;
-    transition: transform 0.1s, box-shadow 0.15s;
-    cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; border-left: 4px solid transparent;
+    transition: transform 0.1s, box-shadow 0.15s; cursor: pointer; position: relative;
   }
   .overview-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
   .overview-card.selected { box-shadow: 0 0 0 2px #e2e8f0; }
   .ov-line    { font-weight: 700; font-size: 0.82rem; }
   .ov-pat     { font-size: 0.68rem; font-weight: 600; margin-top: 2px; }
   .ov-metrics { font-size: 0.64rem; color: var(--muted); margin-top: 3px; }
+  .ov-alert-dot {
+    position: absolute; top: 6px; right: 6px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--danger);
+    animation: alertPulse 2s ease-in-out infinite;
+  }
 
-  /* ── LINE DETAIL (overview right panel) ── */
+  /* -- LINE DETAIL -- */
   .ld-header   { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
   .ld-name     { font-size: 1.1rem; font-weight: 800; }
   .ld-pat-badge{ font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
@@ -174,134 +137,91 @@
   .hist-cell   { border-radius: 4px; padding: 4px 2px; text-align: center; font-size: 0.56rem; line-height: 1.4; cursor: default; }
   .ld-charts-row { display: grid; grid-template-columns: 200px 1fr; gap: 14px; margin-bottom: 14px; }
 
-  /* ── PATTERN PANEL INNER ── */
-  .pattern-panel-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .top-row {
-    display: flex;
-    gap: 16px;
-    min-height: 300px;
-  }
+  /* -- PATTERN PANEL -- */
+  .pattern-panel-inner { display: flex; flex-direction: column; gap: 16px; }
+  .top-row { display: flex; gap: 16px; min-height: 300px; }
   .ts-card {
-    flex: 0 0 60%;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    flex: 0 0 60%; background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
   }
-  .card-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-    letter-spacing: 0.3px;
-    flex-shrink: 0;
-  }
-  .chart-wrap {
-    flex: 1;
-    position: relative;
-    min-height: 200px;
-  }
-  .ts-legend {
-    display: flex;
-    gap: 18px;
-    font-size: 0.7rem;
-    color: var(--muted);
-    padding-top: 4px;
-    flex-shrink: 0;
-  }
-  .ts-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .legend-line-solid {
-    display: inline-block;
-    width: 22px;
-    height: 0;
-    border-bottom-width: 3px;
-    border-bottom-style: solid;
-  }
-  .legend-line-dashed {
-    display: inline-block;
-    width: 22px;
-    height: 0;
-    border-bottom: 2px dashed #475569;
-  }
+  .card-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); letter-spacing: 0.3px; flex-shrink: 0; }
+  .chart-wrap { flex: 1; position: relative; min-height: 200px; }
+  .ts-legend { display: flex; gap: 18px; font-size: 0.7rem; color: var(--muted); padding-top: 4px; flex-shrink: 0; }
+  .ts-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-line-solid { display: inline-block; width: 22px; height: 0; border-bottom-width: 3px; border-bottom-style: solid; }
+  .legend-line-dashed { display: inline-block; width: 22px; height: 0; border-bottom: 2px dashed #475569; }
 
-  /* ── PRESCRIPTION CARD ── */
+  /* -- PRESCRIPTION CARD -- */
   .presc-card {
-    flex: 1;
-    background: var(--card);
-    border: 1px solid var(--border);
+    flex: 1; background: var(--card); border: 1px solid var(--border);
     border-left: 4px solid var(--pattern-color, var(--border));
-    border-radius: 10px;
-    padding: 16px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    border-radius: 10px; padding: 16px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 0;
   }
-  .presc-label {
-    font-size: 0.62rem;
-    font-weight: 800;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin-bottom: 8px;
-  }
-  .presc-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    align-self: flex-start;
-  }
-  .presc-summary {
-    font-size: 0.79rem;
-    color: var(--muted);
-    line-height: 1.65;
-    margin-bottom: 14px;
-  }
-  .presc-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .action-item {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    background: #0f172a;
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
+  .presc-label { font-size: 0.62rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+  .presc-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; align-self: flex-start; }
+  .presc-summary { font-size: 0.79rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+  .presc-actions { display: flex; flex-direction: column; gap: 8px; }
+  .action-item { display: flex; gap: 10px; align-items: flex-start; background: #0f172a; border-radius: 8px; padding: 10px 12px; }
   .action-icon  { font-size: 1.05rem; flex-shrink: 0; margin-top: 1px; }
   .action-text  { display: flex; flex-direction: column; gap: 2px; }
   .action-title { font-size: 0.78rem; font-weight: 700; color: var(--text); }
   .action-body  { font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
 
-  /* ── BOXPLOT ROW ── */
-  .boxplot-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+  /* -- BOXPLOT ROW -- */
+  .boxplot-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .bp-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; height: 220px; position: relative; }
+
+  /* =============================================== */
+  /* v02: ANOMALY DETECTION PANEL                    */
+  /* =============================================== */
+  .anomaly-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .anomaly-kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; text-align: center;
   }
-  .bp-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    height: 220px;
-    position: relative;
+  .anomaly-kpi .kpi-value { font-size: 1.8rem; font-weight: 900; line-height: 1.2; }
+  .anomaly-kpi .kpi-label { font-size: 0.68rem; color: var(--muted); margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .t2-section-title {
+    font-size: 0.85rem; font-weight: 800; color: var(--text);
+    margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
   }
+  .t2-section-title .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .t2-chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+  .t2-chart-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; height: 260px; position: relative;
+  }
+  .t2-chart-card.has-anomaly { border-color: rgba(239,68,68,0.3); }
+
+  .alert-table-wrap {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; overflow-x: auto;
+  }
+  .alert-table {
+    width: 100%; border-collapse: collapse; font-size: 0.78rem;
+  }
+  .alert-table th {
+    text-align: left; padding: 8px 12px; color: var(--muted);
+    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; border-bottom: 1px solid var(--border);
+  }
+  .alert-table td {
+    padding: 8px 12px; border-bottom: 1px solid rgba(51,65,85,0.4);
+  }
+  .alert-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .severity-badge {
+    font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 8px;
+  }
+  .severity-critical { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .severity-warning  { background: rgba(245,158,11,0.15); color: #f59e0b; }
+
+  /* -- T2 trend sparkline in overview detail -- */
+  .ld-t2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .ld-t2-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
 </style>
 </head>
 <body>
@@ -309,23 +229,25 @@
 <header>
   <div class="header-left">
     <h1>생산 패턴 모니터링 대시보드</h1>
-    <div class="subtitle">DTW 클러스터링 기반 생산 패턴 분류 및 처방</div>
+    <div class="subtitle">DTW 클러스터링 기반 생산 패턴 분류 + Hotelling T<sup>2</sup> 이탈 감지</div>
   </div>
   <div class="header-center">
     <button class="nav-btn" onclick="prevDay()">&#9664;</button>
-    <span id="date-display">—</span>
+    <span id="date-display">&mdash;</span>
     <button class="nav-btn" onclick="nextDay()">&#9654;</button>
   </div>
   <div class="header-right">
-    <span class="pat-badge" style="color:#2196F3">&#9632; 평탄 <span id="cnt-0">—</span></span>
-    <span class="pat-badge" style="color:#FF9800">&#9632; 지그재그 <span id="cnt-1">—</span></span>
-    <span class="pat-badge" style="color:#4CAF50">&#9632; 오목 <span id="cnt-2">—</span></span>
-    <span class="pat-badge" style="color:#E91E63">&#9632; 볼록 <span id="cnt-3">—</span></span>
+    <span class="alert-header-badge no-alerts" id="alert-badge" onclick="switchTab('anomaly')">NORMAL 0</span>
+    <span class="pat-badge" style="color:#2196F3">&#9632; 평탄 <span id="cnt-0">&mdash;</span></span>
+    <span class="pat-badge" style="color:#FF9800">&#9632; 지그재그 <span id="cnt-1">&mdash;</span></span>
+    <span class="pat-badge" style="color:#4CAF50">&#9632; 오목 <span id="cnt-2">&mdash;</span></span>
+    <span class="pat-badge" style="color:#E91E63">&#9632; 볼록 <span id="cnt-3">&mdash;</span></span>
   </div>
 </header>
 
 <div id="tab-nav">
   <button class="tab-btn active" id="tab-overview" onclick="switchTab('overview')">전체 현황</button>
+  <button class="tab-btn" id="tab-anomaly" onclick="switchTab('anomaly')">이탈 감지<span id="anomaly-tab-dot"></span></button>
   <button class="tab-btn" id="tab-0" onclick="switchTab(0)">평탄패턴</button>
   <button class="tab-btn" id="tab-1" onclick="switchTab(1)">지그재그패턴</button>
   <button class="tab-btn" id="tab-2" onclick="switchTab(2)">오목패턴</button>
@@ -345,21 +267,74 @@
     </div>
   </div>
 
-  <!-- PATTERN PANEL 0: 평탄 -->
+  <!-- ANOMALY DETECTION PANEL -->
+  <div id="panel-anomaly" class="panel hidden">
+    <div style="margin-bottom:14px">
+      <h2 style="font-size:1rem;font-weight:800;margin-bottom:4px">Hotelling T<sup>2</sup> 기반 패턴 이탈 감지</h2>
+      <p style="font-size:0.72rem;color:var(--muted)">각 클러스터 내 다변량 통계적 관리도 (UCL: 99% 신뢰수준, 5차원 특성 기반)</p>
+    </div>
+
+    <div class="anomaly-kpi-row">
+      <div class="anomaly-kpi">
+        <div class="kpi-value" style="color:var(--accent)" id="kpi-total">30</div>
+        <div class="kpi-label">총 라인</div>
+      </div>
+      <div class="anomaly-kpi">
+        <div class="kpi-value" style="color:var(--success)" id="kpi-normal">--</div>
+        <div class="kpi-label">정상 운영</div>
+      </div>
+      <div class="anomaly-kpi">
+        <div class="kpi-value" style="color:var(--danger)" id="kpi-anomaly">--</div>
+        <div class="kpi-label">이탈 감지</div>
+      </div>
+      <div class="anomaly-kpi">
+        <div class="kpi-value" style="color:var(--warn)" id="kpi-rate">--</div>
+        <div class="kpi-label">이탈률</div>
+      </div>
+    </div>
+
+    <div class="t2-section-title"><span class="dot" style="background:var(--danger)"></span> 클러스터별 T<sup>2</sup> 관리도</div>
+    <div class="t2-chart-grid">
+      <div class="t2-chart-card" id="t2-card-0"><canvas id="t2-chart-0"></canvas></div>
+      <div class="t2-chart-card" id="t2-card-1"><canvas id="t2-chart-1"></canvas></div>
+      <div class="t2-chart-card" id="t2-card-2"><canvas id="t2-chart-2"></canvas></div>
+      <div class="t2-chart-card" id="t2-card-3"><canvas id="t2-chart-3"></canvas></div>
+    </div>
+
+    <div class="t2-section-title"><span class="dot" style="background:var(--warn)"></span> 이탈 감지 상세</div>
+    <div class="alert-table-wrap">
+      <table class="alert-table">
+        <thead>
+          <tr>
+            <th>라인</th>
+            <th>패턴</th>
+            <th>T<sup>2</sup> 값</th>
+            <th>UCL</th>
+            <th>초과 배수</th>
+            <th>심각도</th>
+            <th>주요 이탈 요인</th>
+          </tr>
+        </thead>
+        <tbody id="alert-tbody">
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">로딩 중...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PATTERN PANELS 0-3 -->
   <div id="panel-0" class="panel hidden">
     <div class="pattern-panel-inner">
       <div class="top-row">
         <div class="ts-card">
-          <div class="card-title">시계열 달성률 — 해당 날짜 N개 라인 오버레이</div>
+          <div class="card-title">시계열 달성률 -- 해당 날짜 N개 라인 오버레이</div>
           <div class="chart-wrap"><canvas id="ts-chart-0"></canvas></div>
           <div class="ts-legend">
             <span><span class="legend-line-solid" style="border-bottom-color:#2196F3"></span>평균 (centroid)</span>
             <span><span class="legend-line-dashed"></span>개별 라인</span>
           </div>
         </div>
-        <div class="presc-card" id="presc-card-0" style="--pattern-color:#2196F3">
-          <div id="presc-content-0"></div>
-        </div>
+        <div class="presc-card" id="presc-card-0" style="--pattern-color:#2196F3"><div id="presc-content-0"></div></div>
       </div>
       <div class="boxplot-row">
         <div class="bp-card"><canvas id="bp-defect-0"></canvas></div>
@@ -369,22 +344,18 @@
       </div>
     </div>
   </div>
-
-  <!-- PATTERN PANEL 1: 지그재그 -->
   <div id="panel-1" class="panel hidden">
     <div class="pattern-panel-inner">
       <div class="top-row">
         <div class="ts-card">
-          <div class="card-title">시계열 달성률 — 해당 날짜 N개 라인 오버레이</div>
+          <div class="card-title">시계열 달성률 -- 해당 날짜 N개 라인 오버레이</div>
           <div class="chart-wrap"><canvas id="ts-chart-1"></canvas></div>
           <div class="ts-legend">
             <span><span class="legend-line-solid" style="border-bottom-color:#FF9800"></span>평균 (centroid)</span>
             <span><span class="legend-line-dashed"></span>개별 라인</span>
           </div>
         </div>
-        <div class="presc-card" id="presc-card-1" style="--pattern-color:#FF9800">
-          <div id="presc-content-1"></div>
-        </div>
+        <div class="presc-card" id="presc-card-1" style="--pattern-color:#FF9800"><div id="presc-content-1"></div></div>
       </div>
       <div class="boxplot-row">
         <div class="bp-card"><canvas id="bp-defect-1"></canvas></div>
@@ -394,22 +365,18 @@
       </div>
     </div>
   </div>
-
-  <!-- PATTERN PANEL 2: 오목 -->
   <div id="panel-2" class="panel hidden">
     <div class="pattern-panel-inner">
       <div class="top-row">
         <div class="ts-card">
-          <div class="card-title">시계열 달성률 — 해당 날짜 N개 라인 오버레이</div>
+          <div class="card-title">시계열 달성률 -- 해당 날짜 N개 라인 오버레이</div>
           <div class="chart-wrap"><canvas id="ts-chart-2"></canvas></div>
           <div class="ts-legend">
             <span><span class="legend-line-solid" style="border-bottom-color:#4CAF50"></span>평균 (centroid)</span>
             <span><span class="legend-line-dashed"></span>개별 라인</span>
           </div>
         </div>
-        <div class="presc-card" id="presc-card-2" style="--pattern-color:#4CAF50">
-          <div id="presc-content-2"></div>
-        </div>
+        <div class="presc-card" id="presc-card-2" style="--pattern-color:#4CAF50"><div id="presc-content-2"></div></div>
       </div>
       <div class="boxplot-row">
         <div class="bp-card"><canvas id="bp-defect-2"></canvas></div>
@@ -419,22 +386,18 @@
       </div>
     </div>
   </div>
-
-  <!-- PATTERN PANEL 3: 볼록 -->
   <div id="panel-3" class="panel hidden">
     <div class="pattern-panel-inner">
       <div class="top-row">
         <div class="ts-card">
-          <div class="card-title">시계열 달성률 — 해당 날짜 N개 라인 오버레이</div>
+          <div class="card-title">시계열 달성률 -- 해당 날짜 N개 라인 오버레이</div>
           <div class="chart-wrap"><canvas id="ts-chart-3"></canvas></div>
           <div class="ts-legend">
             <span><span class="legend-line-solid" style="border-bottom-color:#E91E63"></span>평균 (centroid)</span>
             <span><span class="legend-line-dashed"></span>개별 라인</span>
           </div>
         </div>
-        <div class="presc-card" id="presc-card-3" style="--pattern-color:#E91E63">
-          <div id="presc-content-3"></div>
-        </div>
+        <div class="presc-card" id="presc-card-3" style="--pattern-color:#E91E63"><div id="presc-content-3"></div></div>
       </div>
       <div class="boxplot-row">
         <div class="bp-card"><canvas id="bp-defect-3"></canvas></div>
@@ -448,9 +411,9 @@
 </main>
 
 <script>
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // DATA CONSTANTS
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 const N_LINES = 30, N_DAYS = 30, N_T = 56;
 const TIME_HMS = Array.from({length: 56}, (_, i) => 27000 + i * 600);
 
@@ -477,7 +440,6 @@ const METRIC_PARAMS = [
 ];
 
 const LINE_SEQ = [
-  // Lines 1-8: 평탄 dominant
   [...Array(26).fill(0),...Array(4).fill(1)],
   [...Array(25).fill(0),...Array(3).fill(2),...Array(2).fill(1)],
   [...Array(28).fill(0),...Array(2).fill(3)],
@@ -486,7 +448,6 @@ const LINE_SEQ = [
   [...Array(20).fill(0),...Array(6).fill(2),...Array(4).fill(1)],
   [...Array(24).fill(0),...Array(4).fill(3),...Array(2).fill(2)],
   [...Array(22).fill(0),...Array(5).fill(1),...Array(3).fill(2)],
-  // Lines 9-15: 지그재그 dominant
   [...Array(24).fill(1),...Array(4).fill(0),...Array(2).fill(3)],
   [...Array(25).fill(1),...Array(3).fill(3),...Array(2).fill(0)],
   [...Array(22).fill(1),...Array(5).fill(2),...Array(3).fill(0)],
@@ -494,7 +455,6 @@ const LINE_SEQ = [
   [...Array(22).fill(1),...Array(4).fill(3),...Array(4).fill(2)],
   [...Array(21).fill(1),...Array(5).fill(0),...Array(4).fill(2)],
   [...Array(23).fill(1),...Array(4).fill(3),...Array(3).fill(0)],
-  // Lines 16-22: 오목 dominant
   [...Array(24).fill(2),...Array(4).fill(1),...Array(2).fill(3)],
   [...Array(25).fill(2),...Array(3).fill(0),...Array(2).fill(1)],
   [...Array(22).fill(2),...Array(5).fill(3),...Array(3).fill(1)],
@@ -502,7 +462,6 @@ const LINE_SEQ = [
   [...Array(23).fill(2),...Array(4).fill(3),...Array(3).fill(0)],
   [...Array(21).fill(2),...Array(5).fill(1),...Array(4).fill(3)],
   [...Array(22).fill(2),...Array(4).fill(0),...Array(4).fill(1)],
-  // Lines 23-29: 볼록 dominant
   [...Array(24).fill(3),...Array(4).fill(2),...Array(2).fill(1)],
   [...Array(25).fill(3),...Array(3).fill(1),...Array(2).fill(0)],
   [...Array(22).fill(3),...Array(5).fill(2),...Array(3).fill(1)],
@@ -510,195 +469,305 @@ const LINE_SEQ = [
   [...Array(22).fill(3),...Array(4).fill(0),...Array(4).fill(2)],
   [...Array(21).fill(3),...Array(5).fill(2),...Array(4).fill(1)],
   [...Array(23).fill(3),...Array(4).fill(1),...Array(3).fill(0)],
-  // Line 30: mixed
   [...Array(8).fill(0),...Array(8).fill(1),...Array(7).fill(2),...Array(7).fill(3)],
 ];
 
-// ─────────────────────────────────────────────────────────────────
-// SEEDED PRNG & GENERATION
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
+// SEEDED PRNG & DATA GENERATION
+// =================================================================
 function rng32(seed) {
   let s = seed >>> 0;
-  return () => {
-    s += 0x6D2B79F5;
-    let t = Math.imul(s ^ s>>>15, s | 1);
-    t ^= t + Math.imul(t ^ t>>>7, t | 61);
-    return ((t ^ t>>>14) >>> 0) / 4294967296;
-  };
+  return () => { s+=0x6D2B79F5; let t=Math.imul(s^s>>>15,s|1); t^=t+Math.imul(t^t>>>7,t|61); return((t^t>>>14)>>>0)/4294967296; };
 }
-
 function clip(v, lo=0.05, hi=1.0) { return Math.max(lo, Math.min(hi, v)); }
 
 function genTS(pi, seed) {
   const r = rng32(seed), n = N_T, ts = [];
-  if (pi === 0) {
-    for (let i=0; i<n; i++) ts.push(clip(0.87 + (r()-0.5)*0.08));
-  } else if (pi === 1) {
-    for (let i=0; i<n; i++) ts.push(clip((Math.floor(i/2)%2===0 ? 0.94 : 0.62) + (r()-0.5)*0.06));
-  } else if (pi === 2) {
-    for (let i=0; i<n; i++) { const x=i/(n-1)*Math.PI; ts.push(clip(0.88 - 0.38*Math.sin(x) + (r()-0.5)*0.08)); }
-  } else {
-    for (let i=0; i<n; i++) { const x=i/(n-1)*Math.PI; ts.push(clip(0.52 + 0.36*Math.sin(x) + (r()-0.5)*0.10)); }
-  }
+  if (pi === 0) { for(let i=0;i<n;i++) ts.push(clip(0.87+(r()-0.5)*0.08)); }
+  else if (pi === 1) { for(let i=0;i<n;i++) ts.push(clip((Math.floor(i/2)%2===0?0.94:0.62)+(r()-0.5)*0.06)); }
+  else if (pi === 2) { for(let i=0;i<n;i++){const x=i/(n-1)*Math.PI;ts.push(clip(0.88-0.38*Math.sin(x)+(r()-0.5)*0.08));} }
+  else { for(let i=0;i<n;i++){const x=i/(n-1)*Math.PI;ts.push(clip(0.52+0.36*Math.sin(x)+(r()-0.5)*0.10));} }
   return ts;
 }
 
 function genMetrics(pi, seed) {
   const r = rng32(seed * 7919), p = METRIC_PARAMS[pi];
   return {
-    defect: +Math.max(0.1,  p.defect[0] + (r()-0.5)*p.defect[1]).toFixed(2),
-    sb:     +Math.min(99.9, Math.max(50, p.sb[0] + (r()-0.5)*p.sb[1])).toFixed(1),
-    prod:   Math.max(50, Math.round(p.prod[0] + (r()-0.5)*p.prod[1])),
-    rework: +Math.max(0.05, p.rework[0] + (r()-0.5)*p.rework[1]).toFixed(2),
+    defect: +Math.max(0.1,  p.defect[0]+(r()-0.5)*p.defect[1]).toFixed(2),
+    sb:     +Math.min(99.9, Math.max(50, p.sb[0]+(r()-0.5)*p.sb[1])).toFixed(1),
+    prod:   Math.max(50, Math.round(p.prod[0]+(r()-0.5)*p.prod[1])),
+    rework: +Math.max(0.05, p.rework[0]+(r()-0.5)*p.rework[1]).toFixed(2),
   };
 }
 
-// ALL_DATA[lineName][date] = { patIdx, patName, ts, metrics }
 const ALL_DATA = {};
 LINE_NAMES.forEach((ln, li) => {
   ALL_DATA[ln] = {};
   DATES.forEach((dt, di) => {
-    const pi   = LINE_SEQ[li][di];
-    const seed = li * 100 + di;
-    ALL_DATA[ln][dt] = {
-      patIdx:  pi,
-      patName: PATTERN_NAMES[pi],
-      ts:      genTS(pi, seed),
-      metrics: genMetrics(pi, seed),
-    };
+    const pi = LINE_SEQ[li][di], seed = li*100+di;
+    ALL_DATA[ln][dt] = { patIdx: pi, patName: PATTERN_NAMES[pi], ts: genTS(pi, seed), metrics: genMetrics(pi, seed) };
   });
 });
 
-// ─────────────────────────────────────────────────────────────────
-// BOXPLOT STATISTICS  (precomputed over ALL 30 lines × 30 days)
-// ─────────────────────────────────────────────────────────────────
-function quantile(sorted, q) {
-  const pos = (sorted.length-1)*q, lo = Math.floor(pos), hi = Math.ceil(pos);
-  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-}
-function boxStats(arr) {
-  const s = [...arr].sort((a,b) => a-b);
-  return { min:s[0], q1:quantile(s,0.25), median:quantile(s,0.5), q3:quantile(s,0.75), max:s[s.length-1] };
-}
+// =================================================================
+// BOXPLOT STATISTICS
+// =================================================================
+function quantile(sorted, q) { const pos=(sorted.length-1)*q, lo=Math.floor(pos), hi=Math.ceil(pos); return sorted[lo]+(sorted[hi]-sorted[lo])*(pos-lo); }
+function boxStats(arr) { const s=[...arr].sort((a,b)=>a-b); return{min:s[0],q1:quantile(s,0.25),median:quantile(s,0.5),q3:quantile(s,0.75),max:s[s.length-1]}; }
 
 const METRIC_KEYS = ['defect','sb','prod','rework'];
 const BOX_STATS = PATTERN_NAMES.map((_, pi) => {
-  const vals = {defect:[], sb:[], prod:[], rework:[]};
-  LINE_NAMES.forEach(ln => {
-    DATES.forEach(dt => {
-      const d = ALL_DATA[ln][dt];
-      if (d.patIdx === pi) METRIC_KEYS.forEach(k => vals[k].push(d.metrics[k]));
-    });
-  });
-  return Object.fromEntries(
-    METRIC_KEYS.map(k => [k, vals[k].length > 0 ? boxStats(vals[k]) : {min:0,q1:0,median:0,q3:0,max:0}])
-  );
+  const vals = {defect:[],sb:[],prod:[],rework:[]};
+  LINE_NAMES.forEach(ln => { DATES.forEach(dt => { const d=ALL_DATA[ln][dt]; if(d.patIdx===pi) METRIC_KEYS.forEach(k=>vals[k].push(d.metrics[k])); }); });
+  return Object.fromEntries(METRIC_KEYS.map(k=>[k, vals[k].length>0 ? boxStats(vals[k]) : {min:0,q1:0,median:0,q3:0,max:0}]));
 });
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
+// HOTELLING T^2 ENGINE (v02)
+// =================================================================
+const N_FEATURES = 5;
+const FEATURE_NAMES = ['평균 달성률', '변동성(std)', '추세 기울기', '진폭(범위)', '중간구간 비율'];
+
+function extractFeatures(ts) {
+  const n = ts.length;
+  const mean = ts.reduce((s,v)=>s+v,0)/n;
+  const std = Math.sqrt(ts.reduce((s,v)=>s+(v-mean)**2,0)/Math.max(n-1,1));
+  // Linear trend slope
+  const xm = (n-1)/2;
+  let sxy=0, sxx=0;
+  for(let i=0;i<n;i++){sxy+=(i-xm)*(ts[i]-mean);sxx+=(i-xm)**2;}
+  const slope = sxx>0 ? sxy/sxx : 0;
+  // Range
+  let mn=ts[0],mx=ts[0];
+  for(let i=1;i<n;i++){if(ts[i]<mn)mn=ts[i];if(ts[i]>mx)mx=ts[i];}
+  const range = mx - mn;
+  // Mid-section ratio
+  const t3 = Math.floor(n/3);
+  let midSum = 0;
+  for(let i=t3;i<2*t3;i++) midSum += ts[i];
+  const midRatio = mean > 1e-9 ? (midSum/t3)/mean : 1;
+  return [mean, std, slope, range, midRatio];
+}
+
+// Gauss-Jordan matrix inverse
+function matInverse(m) {
+  const n = m.length;
+  const a = m.map((row,i) => [...row, ...Array(n).fill(0).map((_,j)=>i===j?1:0)]);
+  for(let i=0;i<n;i++){
+    let mx=i;
+    for(let k=i+1;k<n;k++) if(Math.abs(a[k][i])>Math.abs(a[mx][i])) mx=k;
+    [a[i],a[mx]]=[a[mx],a[i]];
+    const piv=a[i][i];
+    if(Math.abs(piv)<1e-14){a[i][i]+=1e-8; continue;}
+    for(let j=2*n-1;j>=0;j--) a[i][j]/=piv;
+    for(let k=0;k<n;k++){
+      if(k===i) continue;
+      const f=a[k][i];
+      for(let j=0;j<2*n;j++) a[k][j]-=f*a[i][j];
+    }
+  }
+  return a.map(row=>row.slice(n));
+}
+
+// Build per-cluster statistics from ALL data
+const CLUSTER_T2 = {};
+PATTERN_NAMES.forEach((name, pi) => {
+  const allFeatures = [];
+  LINE_NAMES.forEach(ln => {
+    DATES.forEach(dt => {
+      if(ALL_DATA[ln][dt].patIdx === pi) allFeatures.push(extractFeatures(ALL_DATA[ln][dt].ts));
+    });
+  });
+  if(allFeatures.length < N_FEATURES + 2) { CLUSTER_T2[pi] = null; return; }
+
+  const n = allFeatures.length, p = N_FEATURES;
+  // Mean vector
+  const mu = Array(p).fill(0);
+  allFeatures.forEach(f=>{for(let j=0;j<p;j++) mu[j]+=f[j];});
+  for(let j=0;j<p;j++) mu[j]/=n;
+  // Covariance matrix
+  const cov = Array.from({length:p},()=>Array(p).fill(0));
+  allFeatures.forEach(f=>{for(let i=0;i<p;i++) for(let j=0;j<p;j++) cov[i][j]+=(f[i]-mu[i])*(f[j]-mu[j]);});
+  for(let i=0;i<p;i++) for(let j=0;j<p;j++) cov[i][j]/=(n-1);
+  // Regularize
+  for(let i=0;i<p;i++) cov[i][i]+=1e-8;
+  const covInv = matInverse(cov);
+
+  // UCL: F-distribution approx -> for large n, p(n^2-1)/(n(n-p)) * F(p, n-p) ~ chi2(p)
+  // chi2(0.99, 5) = 15.086, chi2(0.95, 5) = 11.070
+  // Exact: UCL = p*(n-1)*(n+1)/(n*(n-p)) * F_crit
+  // For n>>p, this ratio -> 1, so UCL ~ chi2 critical value
+  const ucl = 15.086; // alpha=0.01, df=5
+
+  CLUSTER_T2[pi] = { mu, covInv, ucl, n, cov };
+});
+
+// Compute T^2 for one observation
+function computeT2(features, pi) {
+  const stats = CLUSTER_T2[pi];
+  if(!stats) return 0;
+  const {mu, covInv} = stats;
+  const p = features.length;
+  const d = features.map((v,i) => v - mu[i]);
+  let t2 = 0;
+  for(let i=0;i<p;i++) for(let j=0;j<p;j++) t2 += d[i]*covInv[i][j]*d[j];
+  return Math.max(0, t2);
+}
+
+// Feature contributions to T^2 (for anomaly diagnosis)
+function featureContributions(features, pi) {
+  const stats = CLUSTER_T2[pi];
+  if(!stats) return FEATURE_NAMES.map(f=>({name:f, value:0, dir:''}));
+  const {mu, covInv} = stats;
+  const d = features.map((v,i)=>v-mu[i]);
+  const contribs = FEATURE_NAMES.map((name,k)=>{
+    let c=0;
+    for(let j=0;j<features.length;j++) c += d[k]*covInv[k][j]*d[j];
+    return { name, value: Math.abs(c), dir: d[k]>0?'높음':'낮음' };
+  });
+  contribs.sort((a,b)=>b.value-a.value);
+  return contribs;
+}
+
+// Pre-compute T^2 for ALL data points
+LINE_NAMES.forEach(ln => {
+  DATES.forEach(dt => {
+    const d = ALL_DATA[ln][dt];
+    const features = extractFeatures(d.ts);
+    d.features = features;
+    d.t2 = computeT2(features, d.patIdx);
+    const stats = CLUSTER_T2[d.patIdx];
+    d.isAnomaly = stats ? d.t2 > stats.ucl : false;
+  });
+});
+
+// =================================================================
 // PRESCRIPTIONS
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 const PRESCRIPTIONS = {
   '평탄패턴': {
     badge: '&#x2705; 최적 상태', badgeColor: '#22c55e',
     summary: '생산 리듬이 하루 종일 일정하게 유지되며 모든 품질 지표가 우수합니다.',
     actions: [
-      {icon:'📋', title:'표준 작업 유지',  body:'현행 SOP를 준수하고 이탈 여부를 주 1회 점검합니다.'},
-      {icon:'📢', title:'우수 사례 전파',  body:'타 라인 벤치마킹 모델로 문서화하여 공유합니다.'},
-      {icon:'📊', title:'역량 유지',        body:'작업자 스킬 매트릭스를 월 1회 업데이트합니다.'},
+      {icon:'&#x1F4CB;',title:'표준 작업 유지',body:'현행 SOP를 준수하고 이탈 여부를 주 1회 점검합니다.'},
+      {icon:'&#x1F4E2;',title:'우수 사례 전파',body:'타 라인 벤치마킹 모델로 문서화하여 공유합니다.'},
+      {icon:'&#x1F4CA;',title:'역량 유지',body:'작업자 스킬 매트릭스를 월 1회 업데이트합니다.'},
     ]
   },
   '지그재그패턴': {
     badge: '&#x26A0;&#xFE0F; 주의 필요', badgeColor: '#f59e0b',
-    summary: '생산 리듬이 고-저 반복으로 불량률과 Rework율이 높습니다. 속도 편차 원인 파악과 균등 페이스 유지가 필요합니다.',
+    summary: '생산 리듬이 고-저 반복으로 불량률과 Rework율이 높습니다.',
     actions: [
-      {icon:'🔍', title:'속도 편차 분석',   body:'작업자별·시간대별 생산량 편차 원인(설비/자재/숙련도)을 파악합니다.'},
-      {icon:'🎓', title:'페이스 조절 교육', body:'달성률 변동폭 ±10% 이내 유지를 목표로 현장 코칭을 실시합니다.'},
-      {icon:'👁️', title:'중간관리 강화',    body:'반장 순회 점검 주기를 2시간 → 1시간으로 단축합니다.'},
-      {icon:'🔧', title:'Rework 원인 추적', body:'고점 구간(급속 생산 구간)의 공정별 불량 패턴을 집중 점검합니다.'},
+      {icon:'&#x1F50D;',title:'속도 편차 분석',body:'작업자별 시간대별 생산량 편차 원인을 파악합니다.'},
+      {icon:'&#x1F393;',title:'페이스 조절 교육',body:'달성률 변동폭 +/-10% 이내 유지를 목표로 코칭합니다.'},
+      {icon:'&#x1F441;',title:'중간관리 강화',body:'반장 순회 점검 주기를 2시간에서 1시간으로 단축합니다.'},
+      {icon:'&#x1F527;',title:'Rework 원인 추적',body:'고점 구간의 공정별 불량 패턴을 집중 점검합니다.'},
     ]
   },
   '오목패턴': {
     badge: '&#x1F7E0; 개선 필요', badgeColor: '#f97316',
-    summary: '오전·오후 초반 생산성이 낮아 U자 곡선을 형성하며 Set Balance 지수가 악화됩니다. 워밍업 관리와 라인 밸런싱 재조정이 필요합니다.',
+    summary: '오전/오후 초반 생산성이 낮아 U자 곡선을 형성합니다.',
     actions: [
-      {icon:'🌅', title:'오전 워밍업 강화',      body:'작업 시작 전 10분 준비 루틴(설비 점검·자재 확인·목표 공유)을 의무화합니다.'},
-      {icon:'🍱', title:'점심 후 관리',            body:'오후 재가동 5분 내 생산 집중 타임을 운영하여 재가동 지연을 방지합니다.'},
-      {icon:'⚖️', title:'Set Balance 재설계',  body:'라인 내 공정별 작업량을 재균등 배분하고 병목 공정을 개선합니다.'},
-      {icon:'📉', title:'초반 불량 집중 점검', body:'오전·오후 시작 30분 구간의 불량 발생 공정을 집중 분석합니다.'},
+      {icon:'&#x1F305;',title:'오전 워밍업 강화',body:'작업 시작 전 10분 준비 루틴을 의무화합니다.'},
+      {icon:'&#x1F371;',title:'점심 후 관리',body:'오후 재가동 5분 내 생산 집중 타임을 운영합니다.'},
+      {icon:'&#x2696;',title:'Set Balance 재설계',body:'라인 내 공정별 작업량을 재균등 배분합니다.'},
+      {icon:'&#x1F4C9;',title:'초반 불량 집중 점검',body:'오전/오후 시작 30분 구간 불량을 분석합니다.'},
     ]
   },
   '볼록패턴': {
     badge: '&#x1F6A8; 즉각 조치', badgeColor: '#ef4444',
-    summary: '오전 중반까지 생산성이 높다가 오후부터 급격히 하락하며 모든 지표가 저조합니다. 즉각적인 원인 파악과 오후 운영 방식 전면 재검토가 시급합니다.',
+    summary: '오전 중반까지 생산성 높다가 오후부터 급격히 하락합니다.',
     actions: [
-      {icon:'🚨', title:'오후 급락 원인 즉시 파악', body:'13:30 이후 생산 저하 시점의 설비·자재·인력 이탈 여부를 즉시 점검합니다.'},
-      {icon:'😴', title:'피로도 관리',               body:'15:00 전후 5분 스트레칭 타임 및 집중력 회복 루틴을 도입합니다.'},
-      {icon:'🔍', title:'오후 QC 2배 강화',         body:'14:00 이후 품질 검사 빈도를 2배 증가시켜 불량 누적을 방지합니다.'},
-      {icon:'📅', title:'생산 계획 재편성',         body:'고난이도 작업을 오전 집중 배치, 오후는 단순 반복 작업으로 전환합니다.'},
-      {icon:'⚙️', title:'설비 정밀 점검',           body:'오후 생산 저하와 관련된 설비 이상(온도·압력·마모) 여부를 정밀 점검합니다.'},
+      {icon:'&#x1F6A8;',title:'오후 급락 원인 즉시 파악',body:'13:30 이후 설비/자재/인력 이탈을 즉시 점검합니다.'},
+      {icon:'&#x1F634;',title:'피로도 관리',body:'15:00 전후 스트레칭 타임 및 집중력 회복 루틴을 도입합니다.'},
+      {icon:'&#x1F50D;',title:'오후 QC 2배 강화',body:'14:00 이후 품질 검사 빈도를 2배 증가시킵니다.'},
+      {icon:'&#x1F4C5;',title:'생산 계획 재편성',body:'고난이도 작업을 오전 집중 배치합니다.'},
+      {icon:'&#x2699;',title:'설비 정밀 점검',body:'오후 생산 저하와 관련된 설비 이상을 점검합니다.'},
     ]
   },
 };
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // METRIC CONFIG
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 const METRIC_CFG = [
-  {key:'defect', label:'불량률 (%)',       hint:'낮을수록 좋음 ↓'},
-  {key:'sb',     label:'Set Balance (%)',  hint:'높을수록 좋음 ↑'},
-  {key:'prod',   label:'인당생산량 (ea)', hint:'높을수록 좋음 ↑'},
-  {key:'rework', label:'Rework율 (%)',     hint:'낮을수록 좋음 ↓'},
+  {key:'defect', label:'불량률 (%)',       hint:'낮을수록 좋음'},
+  {key:'sb',     label:'Set Balance (%)',  hint:'높을수록 좋음'},
+  {key:'prod',   label:'인당생산량 (ea)', hint:'높을수록 좋음'},
+  {key:'rework', label:'Rework율 (%)',     hint:'낮을수록 좋음'},
 ];
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // STATE
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 let currentDate = DATES[DATES.length - 1];
 let activeTab   = 'overview';
-const chartInstances = {}; // patIdx -> true when rendered for currentDate
+const chartInstances = {};
+let anomalyRendered = false;
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // HEADER
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 function updateHeader() {
   document.getElementById('date-display').textContent = currentDate;
-  const counts = [0, 0, 0, 0];
-  LINE_NAMES.forEach(ln => counts[ALL_DATA[ln][currentDate].patIdx]++);
-  counts.forEach((c, i) => { document.getElementById(`cnt-${i}`).textContent = c + '개'; });
+  const counts = [0,0,0,0];
+  let anomalyCount = 0;
+  LINE_NAMES.forEach(ln => {
+    const d = ALL_DATA[ln][currentDate];
+    counts[d.patIdx]++;
+    if(d.isAnomaly) anomalyCount++;
+  });
+  counts.forEach((c,i) => { document.getElementById(`cnt-${i}`).textContent = c+'개'; });
+
+  // Alert badge
+  const badge = document.getElementById('alert-badge');
+  if(anomalyCount > 0) {
+    badge.className = 'alert-header-badge has-alerts';
+    badge.innerHTML = `&#x26A0; 이탈 ${anomalyCount}건`;
+  } else {
+    badge.className = 'alert-header-badge no-alerts';
+    badge.textContent = 'NORMAL';
+  }
+
+  // Anomaly tab indicator
+  const dot = document.getElementById('anomaly-tab-dot');
+  dot.innerHTML = anomalyCount > 0 ? '<span class="tab-anomaly-indicator"></span>' : '';
 }
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // OVERVIEW
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 function renderOverview(date) {
   const grid = document.getElementById('overview-grid');
   grid.innerHTML = '';
   LINE_NAMES.forEach(ln => {
-    const d   = ALL_DATA[ln][date];
+    const d = ALL_DATA[ln][date];
     const col = PATTERN_COLORS[d.patIdx];
     const card = document.createElement('div');
-    card.className = 'overview-card' + (selectedLineOv === ln ? ' selected' : '');
+    card.className = 'overview-card' + (selectedLineOv===ln?' selected':'');
     card.dataset.line = ln;
     card.style.borderLeftColor = col;
+    let alertDot = d.isAnomaly ? '<div class="ov-alert-dot" title="T\u00b2 이탈 감지"></div>' : '';
     card.innerHTML =
+      alertDot +
       `<div class="ov-line">${ln}</div>` +
       `<div class="ov-pat" style="color:${col}">${d.patName}</div>` +
-      `<div class="ov-metrics">불량 ${d.metrics.defect}% | SB ${d.metrics.sb}%</div>`;
+      `<div class="ov-metrics">불량 ${d.metrics.defect}% | SB ${d.metrics.sb}%` +
+      (d.isAnomaly ? ` | <span style="color:#ef4444;font-weight:700">T\u00b2=${d.t2.toFixed(1)}</span>` : '') +
+      `</div>`;
     card.addEventListener('click', () => selectLineOv(ln));
     grid.appendChild(card);
   });
 }
 
-// ── Line detail in overview ───────────────────────────────────────────────
+// -- Line detail in overview --
 let selectedLineOv = null;
 let ovDonutChart = null;
 let ovTimelineChart = null;
+let ovT2TrendChart = null;
 
 function selectLineOv(lineName) {
   selectedLineOv = lineName;
-
-  // Update selection highlight
   document.querySelectorAll('.overview-card').forEach(c =>
     c.classList.toggle('selected', c.dataset.line === lineName)
   );
@@ -706,10 +775,12 @@ function selectLineOv(lineName) {
   const todayD = ALL_DATA[lineName][currentDate];
   const todayColor = PATTERN_COLORS[todayD.patIdx];
 
-  // Count patterns over 30 days
   const patCounts = [0,0,0,0];
   DATES.forEach(dt => patCounts[ALL_DATA[lineName][dt].patIdx]++);
   const dominant = PATTERN_NAMES[patCounts.indexOf(Math.max(...patCounts))];
+
+  // Count anomalies for this line over 30 days
+  const anomCount = DATES.filter(dt => ALL_DATA[lineName][dt].isAnomaly).length;
 
   document.getElementById('ov-placeholder').style.display = 'none';
   const detail = document.getElementById('ov-detail');
@@ -718,10 +789,10 @@ function selectLineOv(lineName) {
     <div class="ld-header">
       <span class="ld-name">${lineName}</span>
       <span class="ld-pat-badge" style="background:${todayColor}22;color:${todayColor}">${todayD.patName}</span>
+      ${todayD.isAnomaly ? '<span class="ld-pat-badge" style="background:rgba(239,68,68,0.12);color:#ef4444">T\u00b2 이탈</span>' : ''}
       <span class="ld-date">기준일: ${currentDate}</span>
-      <span class="ld-date" style="margin-left:auto">지배 패턴: <b style="color:${PATTERN_COLORS[patCounts.indexOf(Math.max(...patCounts))]}">${dominant}</b></span>
+      <span class="ld-date" style="margin-left:auto">지배패턴: <b style="color:${PATTERN_COLORS[patCounts.indexOf(Math.max(...patCounts))]}">${dominant}</b> | 30일 이탈: <b style="color:${anomCount>0?'#ef4444':'#22c55e'}">${anomCount}건</b></span>
     </div>
-
     <div class="ld-charts-row">
       <div class="ld-card" style="display:flex;flex-direction:column">
         <div class="ld-card-title">패턴 비율 (30일)</div>
@@ -732,13 +803,18 @@ function selectLineOv(lineName) {
         <div class="hist-grid" id="ov-hist-grid"></div>
       </div>
     </div>
-
-    <div class="ld-card">
-      <div class="ld-card-title">일별 생산 패턴 타임라인</div>
-      <div style="position:relative;height:90px"><canvas id="ov-timeline"></canvas></div>
+    <div class="ld-t2-row">
+      <div class="ld-t2-card">
+        <div class="ld-card-title">T<sup>2</sup> 30일 추이</div>
+        <div style="position:relative;height:140px"><canvas id="ov-t2-trend"></canvas></div>
+      </div>
+      <div class="ld-card" style="flex:1">
+        <div class="ld-card-title">일별 패턴 타임라인</div>
+        <div style="position:relative;height:140px"><canvas id="ov-timeline"></canvas></div>
+      </div>
     </div>`;
 
-  // ── History calendar ─────────────────────────────────────────────────────
+  // History calendar
   const hg = document.getElementById('ov-hist-grid');
   DATES.forEach(dt => {
     const d = ALL_DATA[lineName][dt];
@@ -746,208 +822,236 @@ function selectLineOv(lineName) {
     const isToday = dt === currentDate;
     const cell = document.createElement('div');
     cell.className = 'hist-cell';
-    cell.title = `${dt}  ${d.patName}`;
-    cell.style.cssText = `background:${c}28;color:${c};border:1px solid ${c}55;` +
+    cell.title = `${dt}  ${d.patName}${d.isAnomaly?' [이탈]':''}`;
+    cell.style.cssText = `background:${d.isAnomaly?'rgba(239,68,68,0.2)':c+'28'};color:${d.isAnomaly?'#ef4444':c};border:1px solid ${d.isAnomaly?'#ef444488':c+'55'};` +
       (isToday ? `outline:2px solid ${c};outline-offset:1px;font-weight:800;` : '');
-    cell.innerHTML = `<div>${dt.slice(5)}</div><div style="font-size:0.5rem">${d.patName.replace('패턴','')}</div>`;
+    cell.innerHTML = `<div>${dt.slice(5)}</div><div style="font-size:0.5rem">${d.isAnomaly?'이탈':d.patName.replace('패턴','')}</div>`;
     hg.appendChild(cell);
   });
 
-  // ── Donut chart ───────────────────────────────────────────────────────────
-  if (ovDonutChart) { ovDonutChart.destroy(); ovDonutChart = null; }
+  // Donut chart
+  if(ovDonutChart){ovDonutChart.destroy();ovDonutChart=null;}
   ovDonutChart = new Chart(document.getElementById('ov-donut'), {
-    type: 'doughnut',
-    data: {
-      labels: PATTERN_NAMES,
-      datasets: [{
-        data: patCounts,
-        backgroundColor: PATTERN_COLORS.map(c => c + 'bb'),
-        borderColor: PATTERN_COLORS,
-        borderWidth: 2,
-        hoverOffset: 6,
-      }]
+    type:'doughnut',
+    data:{labels:PATTERN_NAMES,datasets:[{data:patCounts,backgroundColor:PATTERN_COLORS.map(c=>c+'bb'),borderColor:PATTERN_COLORS,borderWidth:2,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:10},boxWidth:10,padding:8}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}일 (${Math.round(c.raw/30*100)}%)`}}}}
+  });
+
+  // T^2 Trend chart
+  if(ovT2TrendChart){ovT2TrendChart.destroy();ovT2TrendChart=null;}
+  const t2Data = DATES.map(dt => ALL_DATA[lineName][dt].t2);
+  const t2Colors = DATES.map(dt => ALL_DATA[lineName][dt].isAnomaly ? '#ef4444' : '#3b82f6');
+  const patIdxToday = ALL_DATA[lineName][currentDate].patIdx;
+  const uclVal = CLUSTER_T2[patIdxToday] ? CLUSTER_T2[patIdxToday].ucl : 15.086;
+
+  ovT2TrendChart = new Chart(document.getElementById('ov-t2-trend'), {
+    type:'bar',
+    data:{
+      labels: DATES.map(d=>d.slice(5)),
+      datasets:[
+        {label:'T\u00b2',data:t2Data,backgroundColor:t2Colors.map(c=>c+'cc'),borderColor:t2Colors,borderWidth:1,borderRadius:2},
+        {type:'line',label:`UCL (${uclVal.toFixed(1)})`,data:Array(30).fill(uclVal),borderColor:'#ef4444',borderWidth:2,borderDash:[6,3],pointRadius:0,fill:false,order:0}
+      ]
     },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      cutout: '60%',
-      plugins: {
-        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10, padding: 8 } },
-        tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw}일 (${Math.round(c.raw/30*100)}%)` } },
+    options:{
+      responsive:true,maintainAspectRatio:false,animation:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.datasetIndex===0?` T\u00b2 = ${c.raw.toFixed(2)}`:`UCL = ${c.raw.toFixed(2)}`}}},
+      scales:{
+        x:{ticks:{color:'#475569',font:{size:7},maxRotation:0,maxTicksLimit:10},grid:{color:'#1a2030'}},
+        y:{beginAtZero:true,ticks:{color:'#475569',font:{size:8}},grid:{color:'#1a2030'},title:{display:true,text:'T\u00b2',color:'#64748b',font:{size:9}}}
       }
     }
   });
 
-  // ── Timeline chart ────────────────────────────────────────────────────────
-  if (ovTimelineChart) { ovTimelineChart.destroy(); ovTimelineChart = null; }
+  // Timeline chart
+  if(ovTimelineChart){ovTimelineChart.destroy();ovTimelineChart=null;}
   ovTimelineChart = new Chart(document.getElementById('ov-timeline'), {
-    type: 'bar',
-    data: {
-      labels: DATES.map(d => d.slice(5)),
-      datasets: PATTERN_NAMES.map((name, pi) => ({
-        label: name,
-        data: DATES.map(dt => ALL_DATA[lineName][dt].patIdx === pi ? 1 : 0),
-        backgroundColor: PATTERN_COLORS[pi] + 'cc',
-        borderColor: PATTERN_COLORS[pi],
-        borderWidth: 0,
-        borderRadius: 2,
-      }))
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          filter: i => i.raw === 1,
-          callbacks: { label: c => ` ${c.dataset.label}` }
-        }
-      },
-      scales: {
-        x: { stacked: true, ticks: { color: '#475569', font: { size: 8 }, maxRotation: 0, maxTicksLimit: 15 }, grid: { color: '#1a2030' } },
-        y: { stacked: true, display: false, min: 0, max: 1 }
-      }
-    }
+    type:'bar',
+    data:{labels:DATES.map(d=>d.slice(5)),datasets:PATTERN_NAMES.map((name,pi)=>({label:name,data:DATES.map(dt=>ALL_DATA[lineName][dt].patIdx===pi?1:0),backgroundColor:PATTERN_COLORS[pi]+'cc',borderColor:PATTERN_COLORS[pi],borderWidth:0,borderRadius:2}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:i=>i.raw===1,callbacks:{label:c=>` ${c.dataset.label}`}}},scales:{x:{stacked:true,ticks:{color:'#475569',font:{size:7},maxRotation:0,maxTicksLimit:10},grid:{color:'#1a2030'}},y:{stacked:true,display:false,min:0,max:1}}}
   });
 }
 
-// ─────────────────────────────────────────────────────────────────
-// TIME SERIES OVERLAY CHART
-// ─────────────────────────────────────────────────────────────────
-function renderTSChart(canvasId, patIdx, date) {
-  const lines = LINE_NAMES.filter(ln => ALL_DATA[ln][date].patIdx === patIdx);
-  const color  = PATTERN_COLORS[patIdx];
-
-  // Individual lines (faint gray)
-  const datasets = lines.map(ln => ({
-    data:        ALL_DATA[ln][date].ts.map(v => +(v * 100).toFixed(1)),
-    borderColor: 'rgba(148,163,184,0.22)',
-    borderWidth: 1,
-    pointRadius: 0,
-    tension:     0.3,
-    fill:        false,
-    label:       ln,
-  }));
-
-  // Centroid
-  const centroid = lines.length > 0
-    ? Array.from({length: N_T}, (_, i) => {
-        const avg = lines.reduce((s, ln) => s + ALL_DATA[ln][date].ts[i], 0) / lines.length;
-        return +(avg * 100).toFixed(1);
-      })
-    : Array(N_T).fill(0);
-
-  datasets.push({
-    label:       '평균 (centroid)',
-    data:        centroid,
-    borderColor: color,
-    borderWidth: 3,
-    pointRadius: 0,
-    tension:     0.3,
-    fill:        {target: 'origin', above: color + '18'},
-    order:       0,
+// =================================================================
+// ANOMALY PANEL RENDERING (v02)
+// =================================================================
+function renderAnomalyPanel(date) {
+  const lineData = LINE_NAMES.map(ln => {
+    const d = ALL_DATA[ln][date];
+    return { line:ln, patIdx:d.patIdx, t2:d.t2, isAnomaly:d.isAnomaly, features:d.features };
   });
 
-  const labels = TIME_HMS.map(t =>
-    `${String(Math.floor(t/3600)).padStart(2,'0')}:${String(Math.floor((t%3600)/60)).padStart(2,'0')}`
+  const totalLines = lineData.length;
+  const anomalyLines = lineData.filter(d=>d.isAnomaly);
+  const normalCount = totalLines - anomalyLines.length;
+
+  document.getElementById('kpi-total').textContent = totalLines;
+  document.getElementById('kpi-normal').textContent = normalCount;
+  document.getElementById('kpi-anomaly').textContent = anomalyLines.length;
+  document.getElementById('kpi-rate').textContent = (anomalyLines.length/totalLines*100).toFixed(1)+'%';
+
+  // T^2 control charts per cluster
+  PATTERN_NAMES.forEach((name, pi) => {
+    renderT2ControlChart(pi, date);
+  });
+
+  // Alert table
+  renderAlertTable(anomalyLines);
+
+  anomalyRendered = true;
+}
+
+function renderT2ControlChart(patIdx, date) {
+  const canvasId = `t2-chart-${patIdx}`;
+  const existing = Chart.getChart(canvasId);
+  if(existing) existing.destroy();
+
+  const card = document.getElementById(`t2-card-${patIdx}`);
+  const lines = LINE_NAMES.filter(ln => ALL_DATA[ln][date].patIdx === patIdx);
+  const stats = CLUSTER_T2[patIdx];
+  const ucl = stats ? stats.ucl : 15.086;
+
+  const hasAnom = lines.some(ln => ALL_DATA[ln][date].isAnomaly);
+  card.classList.toggle('has-anomaly', hasAnom);
+
+  if(lines.length === 0) {
+    new Chart(document.getElementById(canvasId), {
+      type:'bar', data:{labels:[''],datasets:[{data:[0]}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:`${PATTERN_NAMES[patIdx]} -- 해당 날짜 데이터 없음`,color:'#64748b',font:{size:11}}}}
+    });
+    return;
+  }
+
+  const t2Values = lines.map(ln => ALL_DATA[ln][date].t2);
+  const barColors = lines.map(ln =>
+    ALL_DATA[ln][date].isAnomaly ? '#ef4444cc' : PATTERN_COLORS[patIdx]+'99'
+  );
+  const borderColors = lines.map(ln =>
+    ALL_DATA[ln][date].isAnomaly ? '#ef4444' : PATTERN_COLORS[patIdx]
   );
 
+  const anomCount = lines.filter(ln=>ALL_DATA[ln][date].isAnomaly).length;
+  const titleText = `${PATTERN_NAMES[patIdx]} (n=${lines.length}${anomCount>0?', 이탈='+anomCount+'건':''})`;
+
   new Chart(document.getElementById(canvasId), {
-    type: 'line',
-    data: {labels, datasets},
-    options: {
-      responsive:          true,
-      maintainAspectRatio: false,
-      animation:           false,
-      plugins: {
-        legend:   {display: false},
-        tooltip:  {filter: item => item.datasetIndex === datasets.length - 1},
-      },
-      scales: {
-        x: {
-          ticks: {color:'#64748b', maxTicksLimit:8, font:{size:10}},
-          grid:  {color:'#263347'},
-        },
-        y: {
-          min:   0,
-          max:   100,
-          title: {display:true, text:'달성률 (%)', color:'#64748b', font:{size:10}},
-          ticks: {color:'#64748b', font:{size:10}, callback: v => v + '%'},
-          grid:  {color:'#263347'},
-        },
-      },
+    type:'bar',
+    data:{
+      labels: lines.map(ln => ln.replace('LINE-','L')),
+      datasets:[
+        {label:'T\u00b2', data:t2Values, backgroundColor:barColors, borderColor:borderColors, borderWidth:1, borderRadius:3},
+        {type:'line', label:`UCL (${ucl.toFixed(1)})`, data:Array(lines.length).fill(ucl), borderColor:'#ef4444', borderWidth:2, borderDash:[8,4], pointRadius:0, fill:false, order:0}
+      ]
     },
+    options:{
+      responsive:true, maintainAspectRatio:false, animation:false,
+      plugins:{
+        legend:{display:false},
+        title:{display:true, text:titleText, color:PATTERN_COLORS[patIdx], font:{size:11,weight:'bold'}},
+        tooltip:{
+          callbacks:{
+            label: c => c.datasetIndex===0 ? ` T\u00b2 = ${c.raw.toFixed(2)}` : `UCL = ${c.raw.toFixed(2)}`,
+            afterLabel: c => {
+              if(c.datasetIndex!==0) return '';
+              const ln = lines[c.dataIndex];
+              const d = ALL_DATA[ln][date];
+              return d.isAnomaly ? '  [이탈 감지]' : '';
+            }
+          }
+        }
+      },
+      scales:{
+        x:{ticks:{color:'#64748b',font:{size:9}},grid:{color:'#1e293b'}},
+        y:{beginAtZero:true,ticks:{color:'#64748b',font:{size:9}},grid:{color:'#1e293b'},title:{display:true,text:'T\u00b2',color:'#64748b',font:{size:10}}}
+      }
+    }
   });
 }
 
-// ─────────────────────────────────────────────────────────────────
+function renderAlertTable(anomalyLines) {
+  const tbody = document.getElementById('alert-tbody');
+  if(anomalyLines.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--success);padding:24px;font-weight:700">&#x2705; 이탈 감지 없음 -- 모든 라인 정상 운영 중</td></tr>';
+    return;
+  }
+
+  anomalyLines.sort((a,b) => b.t2 - a.t2);
+
+  tbody.innerHTML = anomalyLines.map(d => {
+    const stats = CLUSTER_T2[d.patIdx];
+    const ucl = stats ? stats.ucl : 15.086;
+    const ratio = d.t2 / ucl;
+    const severity = ratio > 2 ? 'critical' : 'warning';
+    const sevLabel = ratio > 2 ? '심각' : '경고';
+
+    // Top contributing feature
+    const contribs = featureContributions(d.features, d.patIdx);
+    const topFactor = contribs[0];
+
+    return `<tr>
+      <td><b>${d.line}</b></td>
+      <td><span style="color:${PATTERN_COLORS[d.patIdx]};font-weight:600">${PATTERN_NAMES[d.patIdx]}</span></td>
+      <td><b style="color:#ef4444">${d.t2.toFixed(2)}</b></td>
+      <td>${ucl.toFixed(2)}</td>
+      <td><b style="color:${ratio>2?'#ef4444':'#f59e0b'}">${ratio.toFixed(1)}x</b></td>
+      <td><span class="severity-badge severity-${severity}">${sevLabel}</span></td>
+      <td style="font-size:0.72rem;color:var(--muted)">${topFactor.name} ${topFactor.dir} (기여도 ${(topFactor.value/d.t2*100).toFixed(0)}%)</td>
+    </tr>`;
+  }).join('');
+}
+
+// =================================================================
+// TIME SERIES OVERLAY CHART
+// =================================================================
+function renderTSChart(canvasId, patIdx, date) {
+  const lines = LINE_NAMES.filter(ln => ALL_DATA[ln][date].patIdx === patIdx);
+  const color = PATTERN_COLORS[patIdx];
+  const datasets = lines.map(ln => ({
+    data: ALL_DATA[ln][date].ts.map(v => +(v*100).toFixed(1)),
+    borderColor: ALL_DATA[ln][date].isAnomaly ? 'rgba(239,68,68,0.35)' : 'rgba(148,163,184,0.22)',
+    borderWidth: ALL_DATA[ln][date].isAnomaly ? 1.5 : 1,
+    pointRadius: 0, tension: 0.3, fill: false, label: ln,
+  }));
+  const centroid = lines.length > 0
+    ? Array.from({length:N_T}, (_,i) => { const avg = lines.reduce((s,ln) => s+ALL_DATA[ln][date].ts[i],0)/lines.length; return +(avg*100).toFixed(1); })
+    : Array(N_T).fill(0);
+  datasets.push({label:'평균 (centroid)',data:centroid,borderColor:color,borderWidth:3,pointRadius:0,tension:0.3,fill:{target:'origin',above:color+'18'},order:0});
+  const labels = TIME_HMS.map(t=>`${String(Math.floor(t/3600)).padStart(2,'0')}:${String(Math.floor((t%3600)/60)).padStart(2,'0')}`);
+  new Chart(document.getElementById(canvasId), {
+    type:'line', data:{labels,datasets},
+    options:{
+      responsive:true, maintainAspectRatio:false, animation:false,
+      plugins:{legend:{display:false},tooltip:{filter:item=>item.datasetIndex===datasets.length-1}},
+      scales:{x:{ticks:{color:'#64748b',maxTicksLimit:8,font:{size:10}},grid:{color:'#263347'}},y:{min:0,max:100,title:{display:true,text:'달성률 (%)',color:'#64748b',font:{size:10}},ticks:{color:'#64748b',font:{size:10},callback:v=>v+'%'},grid:{color:'#263347'}}}
+    }
+  });
+}
+
+// =================================================================
 // BOXPLOT CHARTS
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 function renderBoxplots(patIdx) {
   METRIC_CFG.forEach(cfg => {
-    const canvasId  = `bp-${cfg.key}-${patIdx}`;
-    const data      = PATTERN_NAMES.map((_, pi) => BOX_STATS[pi][cfg.key]);
-    const bgColors  = PATTERN_COLORS.map((c, pi) => pi === patIdx ? c + 'cc' : c + '40');
-    const brdColors = PATTERN_COLORS.map((c, pi) => pi === patIdx ? c     : c + '80');
-
+    const canvasId = `bp-${cfg.key}-${patIdx}`;
+    const data = PATTERN_NAMES.map((_,pi) => BOX_STATS[pi][cfg.key]);
+    const bgColors = PATTERN_COLORS.map((c,pi)=>pi===patIdx?c+'cc':c+'40');
+    const brdColors = PATTERN_COLORS.map((c,pi)=>pi===patIdx?c:c+'80');
     new Chart(document.getElementById(canvasId), {
-      type: 'boxplot',
-      data: {
-        labels:   PATTERN_NAMES.map(n => n.replace('패턴','')),
-        datasets: [{
-          label:           cfg.label,
-          data:            data,
-          backgroundColor: bgColors,
-          borderColor:     brdColors,
-          borderWidth:     2,
-          outlierRadius:   3,
-          itemRadius:      0,
-        }],
-      },
-      options: {
-        responsive:          true,
-        maintainAspectRatio: false,
-        animation:           false,
-        plugins: {
-          legend:   {display: false},
-          title: {
-            display: true,
-            text:    cfg.label,
-            color:   '#94a3b8',
-            font:    {size:11, weight:'bold'},
-          },
-          subtitle: {
-            display: true,
-            text:    cfg.hint,
-            color:   '#64748b',
-            font:    {size:10},
-          },
-        },
-        scales: {
-          x: {ticks:{color:'#64748b', font:{size:9}}, grid:{color:'#263347'}},
-          y: {ticks:{color:'#64748b', font:{size:9}}, grid:{color:'#263347'}},
-        },
-      },
+      type:'boxplot',
+      data:{labels:PATTERN_NAMES.map(n=>n.replace('패턴','')),datasets:[{label:cfg.label,data:data,backgroundColor:bgColors,borderColor:brdColors,borderWidth:2,outlierRadius:3,itemRadius:0}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},title:{display:true,text:cfg.label,color:'#94a3b8',font:{size:11,weight:'bold'}},subtitle:{display:true,text:cfg.hint,color:'#64748b',font:{size:10}}},scales:{x:{ticks:{color:'#64748b',font:{size:9}},grid:{color:'#263347'}},y:{ticks:{color:'#64748b',font:{size:9}},grid:{color:'#263347'}}}}
     });
   });
 }
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // PRESCRIPTION
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 function renderPrescription(patIdx) {
-  const name = PATTERN_NAMES[patIdx];
-  const p    = PRESCRIPTIONS[name];
-  const el   = document.getElementById(`presc-content-${patIdx}`);
-
+  const name = PATTERN_NAMES[patIdx], p = PRESCRIPTIONS[name];
+  const el = document.getElementById(`presc-content-${patIdx}`);
   const actionsHTML = p.actions.map(a =>
-    `<div class="action-item">
-       <div class="action-icon">${a.icon}</div>
-       <div class="action-text">
-         <div class="action-title">${a.title}</div>
-         <div class="action-body">${a.body}</div>
-       </div>
-     </div>`
+    `<div class="action-item"><div class="action-icon">${a.icon}</div><div class="action-text"><div class="action-title">${a.title}</div><div class="action-body">${a.body}</div></div></div>`
   ).join('');
-
   el.innerHTML =
     `<div class="presc-label">처방 카드</div>` +
     `<div class="presc-badge" style="background:${p.badgeColor}22;color:${p.badgeColor}">${p.badge}</div>` +
@@ -955,22 +1059,24 @@ function renderPrescription(patIdx) {
     `<div class="presc-actions">${actionsHTML}</div>`;
 }
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // TAB SWITCHING
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 function switchTab(tabId) {
-  // Hide all panels, reset all tab buttons
   document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.remove('active');
-    b.style.color = '';
-    b.style.borderBottomColor = '';
-  });
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.style.color=''; b.style.borderBottomColor=''; });
 
-  if (tabId === 'overview') {
+  if(tabId === 'overview') {
     document.getElementById('panel-overview').classList.remove('hidden');
     document.getElementById('tab-overview').classList.add('active');
     renderOverview(currentDate);
+  } else if(tabId === 'anomaly') {
+    document.getElementById('panel-anomaly').classList.remove('hidden');
+    const btn = document.getElementById('tab-anomaly');
+    btn.classList.add('active');
+    btn.style.color = '#ef4444';
+    btn.style.borderBottomColor = '#ef4444';
+    renderAnomalyPanel(currentDate);
   } else {
     const pi = +tabId;
     document.getElementById(`panel-${pi}`).classList.remove('hidden');
@@ -978,9 +1084,7 @@ function switchTab(tabId) {
     btn.classList.add('active');
     btn.style.color = PATTERN_COLORS[pi];
     btn.style.borderBottomColor = PATTERN_COLORS[pi];
-
-    // Only render charts once per (date, pattern)
-    if (!chartInstances[pi]) {
+    if(!chartInstances[pi]) {
       renderTSChart(`ts-chart-${pi}`, pi, currentDate);
       renderBoxplots(pi);
       renderPrescription(pi);
@@ -990,43 +1094,39 @@ function switchTab(tabId) {
   activeTab = tabId;
 }
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // DATE NAVIGATION
-// ─────────────────────────────────────────────────────────────────
-function prevDay() {
-  const idx = DATES.indexOf(currentDate);
-  if (idx > 0) { currentDate = DATES[idx - 1]; onDateChange(); }
-}
-function nextDay() {
-  const idx = DATES.indexOf(currentDate);
-  if (idx < DATES.length - 1) { currentDate = DATES[idx + 1]; onDateChange(); }
-}
+// =================================================================
+function prevDay() { const idx=DATES.indexOf(currentDate); if(idx>0){currentDate=DATES[idx-1];onDateChange();} }
+function nextDay() { const idx=DATES.indexOf(currentDate); if(idx<DATES.length-1){currentDate=DATES[idx+1];onDateChange();} }
 
 function onDateChange() {
-  // Destroy all cached Chart.js instances
   Object.keys(chartInstances).forEach(k => {
     delete chartInstances[k];
     const tsC = Chart.getChart(`ts-chart-${k}`);
-    if (tsC) tsC.destroy();
-    ['defect','sb','prod','rework'].forEach(m => {
-      const c = Chart.getChart(`bp-${m}-${k}`);
-      if (c) c.destroy();
-    });
+    if(tsC) tsC.destroy();
+    ['defect','sb','prod','rework'].forEach(m => { const c=Chart.getChart(`bp-${m}-${k}`); if(c) c.destroy(); });
   });
+  // Destroy anomaly charts
+  PATTERN_NAMES.forEach((_,pi) => {
+    const c = Chart.getChart(`t2-chart-${pi}`);
+    if(c) c.destroy();
+  });
+  anomalyRendered = false;
   updateHeader();
   switchTab(activeTab);
 }
 
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 // INIT
-// ─────────────────────────────────────────────────────────────────
+// =================================================================
 updateHeader();
 switchTab('overview');
 
-// Auto-switch to 볼록패턴 tab if any line has it today
+// Auto-switch to anomaly tab if there are alerts today
 setTimeout(() => {
-  const hasBollock = LINE_NAMES.some(ln => ALL_DATA[ln][currentDate].patIdx === 3);
-  if (hasBollock) switchTab(3);
+  const hasAnomaly = LINE_NAMES.some(ln => ALL_DATA[ln][currentDate].isAnomaly);
+  if(hasAnomaly) switchTab('anomaly');
 }, 100);
 </script>
 </body>
